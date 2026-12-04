@@ -5,7 +5,8 @@ export const bookingModal = () => {
     
     if (modal) {      
       const modalCloseButton = modal.querySelector<HTMLElement>(".close-modal");
-      const modalOpenButton = document.querySelector<HTMLElement>(".open-modal");
+      // .open-modal is also a Webflow styling class on links (floating Offrir); only non-links open the modal
+      const modalOpenButtons = document.querySelectorAll<HTMLElement>(".open-modal:not([href])");
       const overlay = modal.querySelector<HTMLElement>(".modal-overlay");
       const cookies = document.querySelector<HTMLElement>(".fs-consent_open-prefs");
       const chatBot = document.querySelector<HTMLElement>(".hi-widget-container");
@@ -50,6 +51,6 @@ export const bookingModal = () => {
 
       overlay?.addEventListener("click", closeModal);
       modalCloseButton?.addEventListener("click", closeModal);
-      modalOpenButton?.addEventListener("click", openModal);
+      modalOpenButtons.forEach((button) => button.addEventListener("click", openModal));
     }
 }

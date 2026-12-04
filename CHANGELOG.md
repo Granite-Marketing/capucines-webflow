@@ -1,5 +1,16 @@
 # @granite-marketing/editoria
 
+## 2.0.12
+
+### Patch Changes
+
+- Fix hero and floating booking button behaviour.
+
+  - The hero Réserver button opens the booking modal again. Only non-link buttons with `open-modal` open it, so the floating Offrir link (which uses `open-modal` for styling) no longer steals the modal.
+  - Both hero buttons (Offrir and Réserver) fade in together with the hero intro.
+  - The hero title animates in every language: it now targets the `h1` inside `.hero_header-rich-text` instead of the `.hero_title2` class, which the English page lacks.
+  - The floating booking buttons hide as soon as the script runs, and appear after 800px of scrolling regardless of where the page was refreshed.
+
 ## 2.0.11
 
 ### Patch Changes

@@ -4,11 +4,11 @@ import SplitType from 'split-type';
 export const homeAlternativeHero = () => {
   if (!document.querySelector('.section_hero-booking')) return;
 
-  const splitTexTitle = new SplitType('.hero_title2', {
+  const splitTexTitle = new SplitType('.hero_header-rich-text h1', {
     types: 'words,chars',
   });
 
-  const ems = document.querySelectorAll('.hero_title2 em');
+  const ems = document.querySelectorAll('.hero_header-rich-text h1 em');
   gsap.set(ems, {
     display: 'unset',
   });
@@ -44,7 +44,7 @@ export const homeAlternativeHero = () => {
       '-=.5'
     )
     .from(
-        ['.hero_tag', '.hero_booking-engine-wrapper', '.open-modal'],
+        ['.hero_tag', '.hero_booking-engine-wrapper', '.hero_modal-button-wrapper .button'],
         {        
           opacity: 0,
           stagger: 0.05,

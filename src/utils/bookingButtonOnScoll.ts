@@ -3,6 +3,10 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
+// Hide as soon as the bundle runs, not after Webflow ready + init delay, so it doesn't flash on load
+const floatingButton = document.querySelector(".section_floating-booking-button");
+if (floatingButton) gsap.set(floatingButton, { opacity: 0, visibility: "hidden" });
+
 export const bookingButtonOnScroll = () => {
     const bookingButton = document.querySelector(".section_floating-booking-button");
     const footerElement = document.querySelector(".section_cta");
@@ -10,9 +14,6 @@ export const bookingButtonOnScroll = () => {
     if (!bookingButton || !footerElement) return;
 
     let mm = gsap.matchMedia();
-
-    // Set initial opacity
-    gsap.set(bookingButton, { opacity: 0, visibility: "hidden" });    
 
     mm.add(
         {
@@ -27,9 +28,10 @@ export const bookingButtonOnScroll = () => {
             opacity: 1,
             visibility: "visible",
             scrollTrigger: {
-                trigger: ".page-wrapper",
+                // Absolute scroll position: .page-wrapper is ScrollSmoother's fixed wrapper, so measuring
+                // from it made the start depend on the scroll position at page load
+                start: 800,
                 endTrigger: ".section_cta",
-                start: "top top-=800",
                 end: "top bottom",
                 toggleActions: "play reverse play reverse",
             }
